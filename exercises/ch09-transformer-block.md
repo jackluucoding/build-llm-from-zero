@@ -4,13 +4,26 @@ Read the chapter online: https://jackluu.io/book/section-3-the-transformer/ch09-
 
 ## Try It
 
-Open `src/ch08_transformer_block.py` and change the number of layers in the stack from `config.n_layers` to `12`. Run the script again. Notice how the total parameter count grows, but the output shape remains exactly the same. 
+In `src/ch08_transformer_block.py`, replace `config.n_layers` in the stacking demo with `12` (the depth of GPT-2 Small) and re-run. Total stack parameters triple cleanly to `2,374,656` (`12 x 197,888`), while the output shape remains `torch.Size([2, 10, 128])` without touching a single downstream line.
 
 **In Business**
-When building software systems (like a house-style writing assistant), you want modular, scalable processes. A Transformer block is the ultimate modular unit. If your assistant is not smart enough, you do not have to invent a new architecture; you just stack more blocks and train it longer.
+Modular architecture explains why AI vendors ship model families in Small, Medium, and Large tiers (such as 8B, 70B, and 405B parameters). Because every Transformer block shares one shape-preserving interface, scaling capacity up or down for latency and budget constraints means varying `n_layers` and `n_embd` without redesigning the software stack.
 
 ## Check Your Understanding
 
-1. Why do we add the attention output to the original input (`x + attention`)?
-2. What does "pre-norm" mean?
-3. Why does the Transformer block output exactly the same shape it took in?
+1. How does adding `x + self.attn(self.ln1(x))` solve the vanishing gradient problem compared with overwriting `x = self.attn(self.ln1(x))`?
+2. What does *pre-norm* mean, and why is keeping LayerNorm off the main residual highway helpful?
+3. Why do two-thirds of a Transformer block's parameters (`131,712` of `197,888`) live in the feed-forward layer instead of attention?
+
+## Assignment
+
+**Assignment 9: New numbers, same highway**
+
+**About 15 minutes. You change one number and write no new code.** Work in this chapter's Colab notebook or on your own laptop.
+
+1. **Run it.** Run `src/ch08_transformer_block.py` unchanged and copy four lines: `Original token norm`, `Attention output norm`, `After residual norm`, and `Total params`. (A vector's norm measures its overall geometric length.)
+2. **Change one number.** Find `torch.manual_seed(42)`, change `42` to any other whole number, and run the script again.
+3. **Compare.** Which three lines changed, and which line stayed fixed? In your new run, is `After residual norm` closer in size to `Original token norm` or to `Attention output norm`?
+4. **Explain it.** In two or three plain sentences for a manager, explain what the three norm measurements reveal about how a residual highway preserves the incoming signal while layering on refinements.
+
+**Hand in:** both four-line outputs, your answers to step 3, and your explanation.

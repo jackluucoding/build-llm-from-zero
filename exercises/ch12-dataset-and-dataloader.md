@@ -4,28 +4,13 @@ Read the chapter online: https://jackluu.io/book/section-4-training/ch12-dataset
 
 ## Try It
 
-We can see the sliding window in action with a tiny dataset.
+`src/examples/ch12_batching_demo.py` shrinks the corpus to seven numbers (`[10, 20, 30, 40, 50, 60, 70]`) with `block_size = 3` so every overlapping window prints cleanly:
 
 ```python
-"""Show how a sliding window creates multiple overlapping examples."""
-import torch
-
-data = torch.tensor([10, 20, 30, 40, 50, 60, 70])
-block_size = 3
-
-print(f"Data: {data.tolist()}")
-print(f"Block size: {block_size}\n")
-
-# A simple loop to show the sliding window
 for i in range(len(data) - block_size):
     x = data[i : i + block_size]
     y = data[i + 1 : i + block_size + 1]
-    print(f"Example {i+1}:")
-    print(f"  Input  : {x.tolist()}")
-    print(f"  Target : {y.tolist()}")
 ```
-
-Lines 12 and 13 slice the array to create overlapping sequences for the input and target.
 
 ```console
 $ python src/examples/ch12_batching_demo.py
@@ -44,19 +29,31 @@ Example 3:
 Example 4:
   Input  : [40, 50, 60]
   Target : [50, 60, 70]
-
 ```
 
-Open `src/examples/ch12_batching_demo.py`. Change `block_size` to 4 and run it again. Notice how the number of available examples decreases.
+In `src/examples/ch12_batching_demo.py`, change `block_size = 3` to `block_size = 4` and run again. Notice how valid examples drop from `4` (`7 - 3`) to `3` (`7 - 4`).
 
 **In Business**
-Imagine your house-style assistant needs to learn from a massive archive of 100,000 corporate documents. You wouldn't train it by showing it one word at a time. Processing data in parallel batches is like having the assistant review 32 different emails simultaneously, learning from all of them at once. It is the key to training efficiently at scale.
+Context window size (`block_size`) governs what dependencies an enterprise LLM can connect in a single prompt. If an insurance claims policy spans 20,000 tokens and a deployed model has an 8,192-token window, clauses beyond the window edge vanish completely unless chunked or retrieved properly.
 
 **Watch Out**
-Be careful with the `__len__` of your dataset. If you have 100 characters and a `block_size` of 10, you can only create 90 starting positions because you need 11 characters (10 for input, 1 extra for the target) for a valid example. That is why the code uses `len(self.data) - self.block_size`.
+Off-by-one errors in `__len__` crash data pipelines at the worst moment: returning `len(self.data) - self.block_size + 1` leaves the final index short of its target character `idx + block_size`, raising an empty slice mismatch on the last batch. Always reserve `len(data) - block_size`.
 
 ## Check Your Understanding
 
-1. If you have a sequence of 1000 tokens and a block size of 100, how many examples can a sliding window extract?
-2. Why is batching important for training speed?
-3. Why do we shuffle the training data?
+1. How many `(input, target)` pairs can a sliding window of `block_size = 100` extract from `1,000` tokens, and why not `901`?
+2. Give both the hardware reason and the statistical reason why `batch_size = 32` beats `batch_size = 1`.
+3. Why must `shuffle=True` be enabled on `train_loader` when tragedies, comedies, and histories sit sequentially inside one file?
+
+## Assignment
+
+**Assignment 12: Follow one number**
+
+**About 15 minutes. You change one number and write no new code.** Work in this chapter's Colab notebook or on your own laptop.
+
+1. **Run it.** Run `src/examples/ch12_batching_demo.py` unchanged and copy the four printed examples.
+2. **Change one number.** Locate `data = torch.tensor([10, 20, 30, 40, 50, 60, 70])`, replace `40` with `99`, and run the script again.
+3. **Compare.** In how many examples does `99` appear inside `Input`, and in how many inside `Target`? Did the total count of examples change?
+4. **Explain it.** In two or three plain sentences for a manager, explain how a sliding window reuses one document across multiple overlapping training examples.
+
+**Hand in:** both four-example printouts, your answers to step 3, and your explanation.

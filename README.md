@@ -1,17 +1,19 @@
-# Building an LLM from Zero: Code and Exercises
+# Teach Your Computer to Write: Code and Exercises
 
-Companion code for the book **Building an LLM from Zero: Look Inside the Black Box**
-by Truong (Jack) Luu. The book builds a small GPT-style language model from
-scratch in Python and PyTorch, in 17 chapters and 3 modules, and trains it on an
-ordinary laptop CPU.
+Companion code for the book **Teach Your Computer to Write: Build and Train an LLM from Zero**
+by Truong (Jack) Luu, PhD, a free, hands-on book written for students, professionals,
+and curious minds. The book builds a small GPT-style language model from scratch in Python and PyTorch,
+in 17 chapters and 3 modules, and trains it on an ordinary computer with no graphics card. It was first
+published as *Building an LLM from Zero*.
 
 - Read the book online: https://jackluu.io/book/
-- Download the PDF: https://jackluu.io/files/building-an-llm-from-zero.pdf
-- Download the EPUB: https://jackluu.io/files/building-an-llm-from-zero.epub
+- Download the PDF: https://jackluu.io/files/teach-your-computer-to-write.pdf
+- Download the EPUB: https://jackluu.io/files/teach-your-computer-to-write.epub
+- Teach a course with it: https://jackluu.io/book/teach/ (adopting it for a course? Please email hello@jackluu.io with the course name, institution and term)
 
 This repository holds the runnable code for every chapter, the short "Try It"
-examples, the exercises, and a notebook per chapter. The book explains each file
-line by line.
+examples, the exercises and assignments, and a notebook per chapter. The book
+explains each file line by line.
 
 ## Run it in your browser
 
@@ -78,7 +80,8 @@ File numbers are one lower than chapter numbers because the setup check is `ch00
 
 ## Exercises
 
-Each chapter's hands-on tasks and review questions:
+Each chapter's hands-on tasks, review questions and assignment. Every assignment
+takes about 15 minutes: run a script, change one value, and explain what changed.
 
 - [Chapter 1](exercises/ch01-environment-setup.md)
 - [Chapter 2](exercises/ch02-what-is-an-llm.md)
@@ -103,12 +106,27 @@ Each chapter's hands-on tasks and review questions:
 `src/utils/download_data.py` downloads the Tiny Shakespeare text from Andrej Karpathy's
 char-rnn project (https://github.com/karpathy/char-rnn) into `src/data/`.
 
+## How to cite
+
+Use the "Cite this repository" button on this page, or see
+[How to Cite](https://jackluu.io/book/teach/#how-to-cite) on the book's site.
+
 ## License
 
-- Code (`src/`): MIT, see [LICENSE](LICENSE).
-- Book text and exercises (`exercises/`): CC BY-NC 4.0, see [LICENSE-BOOK](LICENSE-BOOK).
+- Code (`src/`) and notebooks (`notebooks/`): MIT, see [LICENSE](LICENSE).
+- Exercises (`exercises/`): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), so that
+  instructors may adapt them for their own courses.
+- The book's text and lecture decks, at https://jackluu.io/book/: CC BY-NC-ND 4.0.
+  [LICENSE-BOOK](LICENSE-BOOK) sets out all three.
 
 ## Author
 
-Truong (Jack) Luu, Ph.D., Assistant Professor of Information Systems and Analytics,
+Truong (Jack) Luu, PhD, Assistant Professor of Information Systems and Analytics,
 McCoy College of Business, Texas State University. https://jackluu.io
+
+## Acknowledgments
+
+I planned, wrote, and heavily edited this book, made its figures and illustrations, and
+tested all the code on my own local machine. I used AI tools only to assist with
+planning, language editing, and code checking, while keeping full control and taking
+full responsibility for the book.

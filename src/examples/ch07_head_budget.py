@@ -1,12 +1,6 @@
-"""
-Count the numbers inside the heads: four small heads against one big one.
-This file belongs to Chapter 7.
-Run: python src/examples/ch07_head_budget.py
-"""
-C, n_heads = 128, 4                      # channels, and how many heads we split them into
+"""Verify that splitting 128 channels across 4 heads adds zero QKV parameters (Chapter 7)."""
+C, n_heads = 128, 4
 head_size = C // n_heads
-
-# Every head holds three filters (query, key, value), each C by head_size
 four_heads = n_heads * 3 * C * head_size
 one_head = 3 * C * C
 

@@ -1,25 +1,20 @@
-"""Shows what character follows the string 'the ' in Shakespeare."""
-import os
-import sys
+"""Count the five most frequent characters following 'the ' in Tiny Shakespeare (Chapter 2)."""
 from collections import Counter
+from pathlib import Path
+import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from src.utils import load_text
 
-# Read the dataset
-data_path = os.path.join(os.path.dirname(__file__), "..", "data", "shakespeare.txt")
-with open(data_path, "r", encoding="utf-8") as f:
-    text = f.read()
-
-# Find what follows "the "
+text = load_text()
 prefix = "the "
-next_chars = []
-for i in range(len(text) - len(prefix)):
-    if text[i:i+len(prefix)].lower() == prefix:
-        next_chars.append(text[i+len(prefix)])
+counts = Counter(
+    text[i + len(prefix)]
+    for i in range(len(text) - len(prefix))
+    if text[i : i + len(prefix)].lower() == prefix
+)
 
-# Count and print the top 5
-counts = Counter(next_chars)
 print(f"What follows '{prefix}' in Shakespeare?")
 for char, count in counts.most_common(5):
-    display_char = repr(char) if char == ' ' or char == '\n' else char
-    print(f"'{display_char}': {count} times")
+    shown = repr(char) if char in (" ", "\n") else char
+    print(f"'{shown}': {count} times")

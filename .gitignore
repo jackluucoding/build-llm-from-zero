@@ -67,3 +67,22 @@ desktop.ini
 
 # Charts that the examples save
 /*.png
+
+# =============================================================
+# Secrets, local documents, and AI assistant files (never committed)
+# =============================================================
+.env
+.env.*
+*.pem
+*.key
+*.docx
+*.doc
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
+.cursor/
+.gemini/
+.codex/
+.agents/
+memory/

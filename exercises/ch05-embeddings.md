@@ -4,14 +4,29 @@ Read the chapter online: https://jackluu.io/book/section-1-foundations/ch05-embe
 
 ## Try It
 
-Change the batch size `B` or the sequence length `T` in `src/ch04_embeddings.py`. Run the script again. Notice that the output shapes scale automatically, but the parameter counts stay exactly the same. The lookup tables do not care how much text you process at once.
+In `src/ch04_embeddings.py`, append a sixth valid ID (`0` to `64`) to both rows of `token_ids` and set `T = 6`. The output tensor grows from `[2, 5, 128]` to `[2, 6, 128]`, while total embedding parameters remain fixed at `24,704` (`8,320 + 16,384`).
+
+**In Business**
+Learned vector spaces power modern enterprise search and Retrieval-Augmented Generation (RAG) alongside language modeling. Because phrases with similar meaning land near each other in embedding coordinates, a company knowledge search for *"broken laptop display"* retrieves helpdesk tickets titled *"cracked monitor replacement"* even when the two texts share zero keywords.
 
 **Watch Out**
-A common mistake is trying to look up a token ID that is larger than the vocabulary size. If your `vocab_size` is 65, the valid IDs are 0 to 64. Passing an ID of 65 will crash the program with an "index out of bounds" error.
+`nn.Embedding(65, 128)` holds valid rows `0` through `64`, and `nn.Embedding(128, 128)` holds positions `0` through `127`. Passing token ID `65` or feeding a 129-token sequence without cropping triggers an immediate index-out-of-range crash.
 
 ## Check Your Understanding
 
-1. Why do neural networks struggle with raw token IDs?
-2. How many numbers make up a single character's embedding vector in our model?
-3. Why do we need positional embeddings in addition to token embeddings?
-4. Does the size of the embedding table depend on the batch size?
+1. Why would feeding raw integer token IDs (`A=13`, `Z=38`) directly into weighted sums mislead a neural network?
+2. Why can a Transformer not tell `"dog bites man"` apart from `"man bites dog"` without positional embeddings?
+3. Does doubling batch size `B` from `2` to `64` change the number of parameters inside `token_emb`? Why or why not?
+
+## Assignment
+
+**Assignment 5: Bigger ID, bigger numbers?**
+
+**About 15 minutes. You change one number and write no new code.** Work in this chapter's Colab notebook or on your own laptop.
+
+1. **Run it.** Run `src/ch04_embeddings.py` unchanged and copy the `First token's embedding` line showing the first 8 of 128 coordinates.
+2. **Change one number.** Find `token_ids = torch.tensor([[3, 14, 7, 2, 50], [10, 22, 45, 1, 8]])`, replace the initial `3` with `38`, and run the script again.
+3. **Compare.** Did the eight coordinates change? Are they systematically larger because `38` is more than twelve times `3`? Did any tensor shape or parameter total under `--- Summary ---` change?
+4. **Explain it.** In two or three plain sentences for a manager, explain how an embedding table uses a token ID and why the numeric magnitude of the ID does not make its vector larger.
+
+**Hand in:** both `First token's embedding` lines, your answers to step 3, and your explanation.

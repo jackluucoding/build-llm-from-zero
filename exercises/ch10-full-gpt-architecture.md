@@ -4,13 +4,26 @@ Read the chapter online: https://jackluu.io/book/section-3-the-transformer/ch10-
 
 ## Try It
 
-Open `src/ch09_gpt_model.py` and modify `config.n_layers = 6` just to test. Run the script again. Watch how the parameter count increases. The blocks contain the vast majority of the model's "brain".
+In `src/ch09_gpt_model.py`, add `config.n_layers = 6` right below `config = GPTConfig()` and run the script. Adding two blocks adds `2 x 197,888 = 395,776` parameters (`1,220,608` total) without changing a single input or output tensor shape.
 
 **In Business**
-Building the final GPT architecture is like assembling a complete production pipeline from modular components. In our house-style writing assistant, we combine a data reader (embeddings), an analysis engine (the blocks), and an output formatter (the LM head). Because it is modular, you can upgrade the engine (add more layers) without rewriting the rest of the pipeline.
+Distinguishing **hyperparameters** (architecture size, context length, vocabulary) from **weights** (the learned numbers inside a trained checkpoint) prevents expensive procurement mistakes. Changing a hyperparameter such as `n_embd` changes matrix dimensions and requires retraining from scratch, whereas updating weights through fine-tuning teaches an existing architecture new domain style without altering its blueprint.
 
 ## Check Your Understanding
 
-1. If the input sequence has 10 tokens, how many predictions does the model make?
-2. Why does the LM head output exactly 65 numbers per token?
-3. What is a logit?
+1. If you feed a sequence of `T = 10` tokens into `GPT`, why does the output carry `10` sets of `65` scores instead of just `1`?
+2. What is the difference between a **hyperparameter** (such as `n_layers = 4`) and a **weight**?
+3. Why can a negative logit such as `-1.5` never be interpreted directly as a probability without running softmax first?
+
+## Assignment
+
+**Assignment 10: Shorter text, same model**
+
+**About 15 minutes. You change one number and write no new code.** Work in this chapter's Colab notebook or on your own laptop.
+
+1. **Run it.** Run `src/ch09_gpt_model.py` unchanged and copy three lines: `TOTAL`, `Input  shape`, and `Output shape`.
+2. **Change one number.** Near the bottom of `src/ch09_gpt_model.py`, locate `B, T = 2, 10`, change `10` to `5` (the length of `"ROMEO"`), and run the script again.
+3. **Compare.** Which numbers in `Input  shape` and `Output shape` changed, and which stayed fixed? Did `TOTAL` change? How many sets of 65 logits does the model return per sequence now?
+4. **Explain it.** In two or three plain sentences for a manager, explain what the model returns when given a five-character prompt and why feeding a shorter prompt does not shrink the model's parameter count.
+
+**Hand in:** both three-line sets, your answers to step 3, and your explanation.
