@@ -13,6 +13,12 @@ Temporarily set `n_heads = 8` in `src/utils/config.py` and run `src/ch06_multihe
 3. Why does splitting 128 channels across four heads of 32 keep the QKV parameter count identical to one head of 128?
 4. Why do Transformers concatenate head outputs and apply a linear projection instead of simply averaging the four head vectors?
 
+## Discussion Questions
+
+1. In Figure 7.5, Head 2 distributed nearly flat weights (`0.04` to `0.11`) across `"JULIET: O Romeo"` while Head 0 committed sharply (`0.38`). Given that four heads of 32 cost the exact same `49,152` QKV parameters as one head of 128, is an almost flat head wasted budget, or what evidence across other prompts and layers would you check before pruning it?
+2. Popular commentary often labels individual heads neatly as the "grammar head" or the "pronoun head." Based on what you observed in `ch07_heads_differ.py`, why is assigning human job titles to neural subcomponents from one prompt hazardous for an AI governance or auditing team?
+3. Holding `n_embd = 128` constant, an engineer could configure 2 heads of width 64, 4 heads of width 32, or 32 heads of width 4. What representational trade-off arises if you slice each head's vector subspace down to only 4 numbers solely to maximize the count of parallel heads?
+
 ## Assignment
 
 **Assignment 7: Same heads, new word**

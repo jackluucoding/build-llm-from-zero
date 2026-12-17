@@ -28,6 +28,12 @@ Forgetting `model.eval()` after `load_state_dict` leaves `10%` random dropout ac
 2. What bug appears at generation time if a developer forgets to call `model.eval()` after loading weights?
 3. Roughly how many megabytes or gigabytes on disk do `1,000,000,000` (1 billion) float32 weights require at 4 bytes per weight?
 
+## Discussion Questions
+
+1. A `4.18 MB` checkpoint holds `824,832` weight numbers and zero text files, yet an overtrained model can sometimes recite verbatim passages from its training archive when prompted. If your company shares a fine-tuned checkpoint file with an outside vendor, what privacy or confidentiality risks can travel inside the weights even though the raw documents stayed behind?
+2. Standard Python `pickle` serialization (`weights_only=False`) can execute arbitrary code embedded inside a malicious file upon loading. What security and governance controls (such as safe tensor formats, checksum verification, and isolated staging) should an IT organization enforce before loading third-party checkpoints?
+3. Overwriting a single `model.pt` file at the end of training discards every intermediate milestone. During a multi-day training run where corrupted batches or gradient spikes can appear midway, what checkpoint retention policy protects both model quality and compute budget?
+
 ## Assignment
 
 **Assignment 14: Open the save file**

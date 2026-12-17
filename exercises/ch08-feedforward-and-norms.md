@@ -18,6 +18,12 @@ Never drop the activation function between two `nn.Linear` layers thinking it sa
 2. Why would removing `nn.GELU()` between the two linear layers make the `4x` expansion pointless?
 3. What happens to a vector with mean `500` and standard deviation `1,000` when it passes through `LayerNorm`?
 
+## Discussion Questions
+
+1. Think about human teamwork: listening to colleagues in a meeting gathers shared context, whereas returning to a quiet desk lets each person synthesize what they heard. How does alternating cross-token self-attention with per-token feed-forward processing mirror that rhythm, and what capability would be missing if a network stacked ten attention layers with zero feed-forward layers?
+2. Two-thirds of a Transformer block's parameters (`131,712` of `197,888`) sit inside its feed-forward tables, where many domain associations are stored across thousands of weights. If a clinic fine-tunes a model on confidential records and later receives a legal request to erase one patient's data, why is deleting knowledge from distributed feed-forward weights fundamentally harder than deleting a row in a database?
+3. LayerNorm resets every token vector to mean `0` and standard deviation `1`. Could rescaling every vector to unit spread ever wipe out a helpful signal carried by overall vector magnitude, and how do LayerNorm's learnable scale and shift parameters (`256` per layer) guard against that loss?
+
 ## Assignment
 
 **Assignment 8: Dimmer or switch**

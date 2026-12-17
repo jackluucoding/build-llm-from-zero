@@ -30,6 +30,12 @@ As do p
 2. Which PyTorch function draws a token ID randomly according to a probability vector?
 3. Why does the generation loop slice `logits[:, -1, :]` instead of using all `T` rows of `logits`?
 
+## Discussion Questions
+
+1. Trace how greedy decoding trapped our model inside `"the shall the see the shall the see"`: why does picking the highest-probability choice one local step at a time fail to produce the best overall paragraph, and where in business planning does purely short-horizon optimization create a similar trap?
+2. Unrestricted multinomial sampling escaped repetition while inventing `"bagainVain"`. Is `"bagainVain"` a coding bug inside `generate_sample`, or the expected statistical price of drawing across all 65 characters when low-ranked letters retain small positive probabilities?
+3. Suppose compliance auditors demand exact repeatable text on every run, while product managers reject greedy decoding because it loops on long answers. Could recording a deterministic random seed alongside each request under controlled sampling satisfy both requirements, and what system changes (such as library or hardware upgrades) might still break exact replay?
+
 ## Assignment
 
 **Assignment 15: Which half changes**

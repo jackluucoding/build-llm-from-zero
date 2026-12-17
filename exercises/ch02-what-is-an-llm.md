@@ -16,6 +16,12 @@ Fluency is not comprehension. When a chatbot writes confident prose, remember EL
 2. Why is text generation called *autoregressive*, and how can one bad early token affect later sentences?
 3. How does self-supervised learning avoid paying humans to label training examples?
 
+## Discussion Questions
+
+1. Think of a recent moment when an AI assistant gave an answer that felt like genuine human comprehension. When you re-explain that output strictly through autoregressive next-token prediction over massive training text, which part of the illusion dissolves first, and what capability still surprises you?
+2. Because an autoregressive loop commits to each chosen word before predicting the next, an early factual slip often pulls later sentences into defending that mistake fluently. Why can polished, confident prose actually increase decision risk for managers who rely on automated summaries?
+3. Self-supervised learning turns every sentence in an archive into its own answer key without judging whether the archive is wise or fair. If ten years of company support emails include outdated refund rules or inconsistent replies, what behavior will next-token prediction faithfully learn to reproduce?
+
 ## Assignment
 
 **Assignment 2: New word, new guess**

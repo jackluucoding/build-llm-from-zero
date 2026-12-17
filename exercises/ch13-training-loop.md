@@ -40,6 +40,12 @@ PyTorch *adds* new gradients onto `.grad` buffers by default (`+=`) instead of o
 2. Why does omitting `optimizer.zero_grad()` corrupt weight updates in PyTorch?
 3. If training loss falls to `0.40` while unseen validation loss rises from `1.74` to `2.90`, what phenomenon from Chapter 4 is occurring?
 
+## Discussion Questions
+
+1. In `ch13_learning_rate.py`, `lr = 0.003` beat `lr = 0.0003` over a 150-step sprint (`2.35` versus `2.60`), yet aggressive step sizes risk instability near the valley floor over thousands of steps. Why do production training teams warm the learning rate up gently at the start and decay it gradually toward the end ("learning-rate scheduling") instead of fixing one step size forever?
+2. At step 3,000 our model reached a loss of `1.74`, placing `17.6%` average confidence on the exact next character while still assigning `82.4%` across other characters. How do you reconcile being uncertain four times in five at the character level with generating recognizable English words and uppercase speaker labels?
+3. Suppose your team rents cloud GPUs to fine-tune an internal model and watches training loss drop from `2.10` to `0.65` while unseen validation loss bottoms out at `1.85` at hour four and climbs to `2.30` by hour ten. If an executive asks to keep paying for ten more hours so the model "learns every document," how would you use both curves to defend stopping and restoring hour four's weights?
+
 ## Assignment
 
 **Assignment 13: Shrink the step**

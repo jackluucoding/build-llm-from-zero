@@ -80,7 +80,7 @@ File numbers are one lower than chapter numbers because the setup check is `ch00
 
 ## Exercises
 
-Each chapter's hands-on tasks, review questions and assignment. Every assignment
+Each chapter's hands-on tasks, review questions, discussion questions and assignment. Every assignment
 takes about 15 minutes: run a script, change one value, and explain what changed.
 
 - [Chapter 1](exercises/ch01-environment-setup.md)

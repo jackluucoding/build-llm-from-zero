@@ -45,6 +45,12 @@ Off-by-one errors in `__len__` crash data pipelines at the worst moment: returni
 2. Give both the hardware reason and the statistical reason why `batch_size = 32` beats `batch_size = 1`.
 3. Why must `shuffle=True` be enabled on `train_loader` when tragedies, comedies, and histories sit sequentially inside one file?
 
+## Discussion Questions
+
+1. Our sliding window (`block_size = 128`) slices strictly by character count without checking scene boundaries, so a single window can end one play and immediately begin another. When an enterprise concatenates thousands of unrelated tickets or contracts into one stream without an explicit end-of-document token, what bad habits can the model learn across document seams?
+2. Because adjacent windows overlap by 127 characters, an ordinary sentence in a clean archive enters 128 training windows, whereas a boilerplate legal disclaimer pasted at the bottom of 10,000 forwarded emails enters over a million windows. How can deduplication failures quietly warp what a trained model treats as normal house style?
+3. Even when commercial context windows expand from 128 tokens into hundreds of thousands of tokens, every window still imposes a hard cutoff. When designing an assistant over millions of company records, how do you decide which facts belong inside the prompt window versus an external retrieval index?
+
 ## Assignment
 
 **Assignment 12: Follow one number**

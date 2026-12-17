@@ -15,6 +15,12 @@ Distinguishing **hyperparameters** (architecture size, context length, vocabular
 2. What is the difference between a **hyperparameter** (such as `n_layers = 4`) and a **weight**?
 3. Why can a negative logit such as `-1.5` never be interpreted directly as a probability without running softmax first?
 
+## Discussion Questions
+
+1. During live generation we inspect only the 65 logits at the final slot (`T - 1`) to pick the next character, yet `GPT.forward` computes logits at all `T` positions. Why is scoring all `T` slots at once a massive efficiency gift during Chapter 13 training while becoming wasted recomputation during naive token-by-token generation?
+2. With our 65-character vocabulary, `token_emb` and `lm_head` hold only `8,320` weights each (`2%` of the model). If you kept `n_embd = 128` and swapped in a 100,000-subword vocabulary, how would the parameter balance between embeddings and Transformer blocks flip, and why do many architectures tie `token_emb` and `lm_head` to share one weight matrix?
+3. Our untrained `GPT` ran end to end and printed top-five logits (`1.861`, `1.195`, ...) with zero crashes while knowing nothing about language. In traditional software testing, returning well-typed output without throwing an exception often signals success; why is silent statistical nonsense a much harder operational risk to catch in AI deployments?
+
 ## Assignment
 
 **Assignment 10: Shorter text, same model**

@@ -26,6 +26,12 @@ A character-level vocabulary built solely from Shakespeare contains the digit `'
 2. What happens if you ask our 65-character Shakespeare tokenizer to encode the digit `'7'` or an emoji, and how does BPE avoid that failure?
 3. Why is evaluating a model only on its training set misleading?
 
+## Discussion Questions
+
+1. Production BPE tokenizers learn merges from their training corpus, so common English words often occupy a single token while words in lower-resource languages, medical codes, or regional dialects split into five or six subword pieces. How does that technical compression gap translate into unequal API bills, higher latency, and effectively shorter memory for certain communities?
+2. Cutting a single file sequentially places the first 90% into training and the final 10% into validation. If the final 10% happens to come from a single comedy while the first 90% spans histories and tragedies, how could that split distort your estimate of generalization, and how might careless random splitting across overlapping drafts leak answers into the exam?
+3. Suppose a team proposes saving compute by lowercasing all corporate documents and stripping punctuation before tokenization. Which everyday summarization tasks might tolerate that shortcut, and which legal, financial, or technical workflows would fail right away?
+
 ## Assignment
 
 **Assignment 4: Same word, new numbers**

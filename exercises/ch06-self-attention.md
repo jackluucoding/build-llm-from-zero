@@ -30,9 +30,15 @@ RuntimeError: The size of tensor a (2) must match the size of tensor b (32) at n
 ## Check Your Understanding
 
 1. In the QKV system, why does a single token need both a Query vector and a Key vector?
-2. What happens mathematically to softmax weights if you omit dividing scores by $\sqrt{\text}$?
+2. What happens mathematically to softmax weights if you omit dividing scores by `sqrt(head_size)`?
 3. Why must masked future positions be filled with `-inf` before softmax instead of `0`?
 4. Why does a causal language model collapse at generation time if trained without a causal mask?
+
+## Discussion Questions
+
+1. Self-attention blends past Value vectors through a weighted average where every allowed position receives some positive share after softmax. When a prompt stuffs ninety paragraphs of tangential background around one critical policy clause, how can small weights across ninety noisy paragraphs dilute the signal that matters?
+2. Look at the `[B, T, T]` attention score matrix: doubling sequence length `T` quadruples the number of pair comparisons (`T x T`). How should that quadratic scaling guide an architect choosing between pasting an entire corporate manual into every prompt versus retrieving only the three most relevant passages first?
+3. A causal mask outlaws looking ahead so a generative model can write forward one token at a time. For tasks where the entire document already sits on disk before analysis starts, such as flagging risky clauses in an existing contract, when could bidirectional attention (reading both left and right context) outperform a causal mask?
 
 ## Assignment
 

@@ -27,7 +27,7 @@ Loss: 2.1269
 In `src/examples/ch11_loss_demo.py`, raise `logits_right` from `[[2.0, 0.0]]` to `[[5.0, 0.0]]` and re-run. Confidence on `'A'` climbs above 99.3%, pulling cross-entropy loss all the way down to `0.0067`.
 
 **In Business**
-Cross-entropy loss (often reported in exponentiated form as *perplexity*, $e^{\text}$) is the universal yardstick teams use to compare domain models on held-out company documents. A lower validation loss on your organization's legal or support archive proves quantitatively that the model finds your domain's phrasing less surprising.
+Cross-entropy loss (often reported in exponentiated form as *perplexity*, `exp(loss)`) is the universal yardstick teams use to compare domain models on held-out company documents. A lower validation loss on your organization's legal or support archive proves quantitatively that the model finds your domain's phrasing less surprising.
 
 **Watch Out**
 PyTorch's `F.cross_entropy` expects a 2D prediction table `[N, vocab_size]` paired with a 1D target list `[N]`, not a 3D `[B, T, vocab_size]` tensor, and it already computes `softmax` internally. Always flatten `B * T` rows with `.view(-1, vocab_size)` and pass raw **logits** (never already-softmaxed probabilities!) into `F.cross_entropy`.
@@ -37,6 +37,12 @@ PyTorch's `F.cross_entropy` expects a 2D prediction table `[N, vocab_size]` pair
 1. For the four-character sequence `"DATA"` (`T = 4`), what are the three-character input `x` and target `y`?
 2. Why should you never apply `F.softmax` manually before handing scores to `F.cross_entropy`?
 3. If a language model uses a 50,000-subword BPE vocabulary instead of 65 characters, will its untrained starting loss be higher or lower than `4.17`? Why (`ln(50000)`)?
+
+## Discussion Questions
+
+1. In `ch11_loss_demo.py`, being confident and wrong (`88%` on the wrong label, loss `2.1269`) drew more than triple the penalty of admitting 50/50 uncertainty (loss `0.6931`). Name two business workflows where calibrated uncertainty is far safer than bold guessing, and explain how standard chat interfaces obscure a model's internal uncertainty from everyday users.
+2. Cross-entropy grades strictly against the single next token that happened to appear in the reference document. If an archival sentence reads *"Quarterly revenue rose"* and the model assigns `45%` to *"climbed"*, `45%` to *"grew"*, and `10%` to *"rose"*, that step still incurs a `2.30` loss. How does averaging gradients over millions of diverse passages resolve valid synonym choices?
+3. Raw cross-entropy losses are directly comparable only when two models share the exact same tokenizer and vocabulary (`ln(65) = 4.17` versus `ln(50000) = 10.82`). If two vendors use different tokenizers and each claims a lower validation loss on your documents, what fair benchmark should a procurement team demand instead?
 
 ## Assignment
 

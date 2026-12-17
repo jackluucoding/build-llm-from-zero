@@ -8,6 +8,12 @@ Read the chapter online: https://jackluu.io/book/section-1-foundations/ch01-envi
 2. How can you tell at a glance in the terminal whether your virtual environment is active?
 3. Why does `download_data.py` check a cryptographic fingerprint on the training text?
 
+## Discussion Questions
+
+1. Suppose a teammate reports a strong experimental result and shrugs off discrepancies by saying "it works on my laptop." Which hidden differences in package versions, active environments, or input files could invalidate their conclusion when the code runs on a production server?
+2. Pinning an exact library version such as `torch==2.6.0` protects reproducibility today, whereas freezing dependencies indefinitely leaves security fixes and speed improvements behind. How should an analytics team balance strict reproducibility against upgrading libraries over a multi-year project?
+3. If an outside vendor delivers a pre-cleaned text corpus with no cryptographic fingerprint and no provenance log, what operational and scientific risks does an organization accept before training even starts?
+
 ## Assignment
 
 **Assignment 1: Read your setup check**

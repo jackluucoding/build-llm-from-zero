@@ -15,6 +15,12 @@ Modular architecture explains why AI vendors ship model families in Small, Mediu
 2. What does *pre-norm* mean, and why is keeping LayerNorm off the main residual highway helpful?
 3. Why do two-thirds of a Transformer block's parameters (`131,712` of `197,888`) live in the feed-forward layer instead of attention?
 
+## Discussion Questions
+
+1. In Assignment 9, `After residual norm` stayed much closer to `Original token norm` than to `Attention output norm` because each block nudges the residual stream incrementally (`x = x + sublayer(x)`). What does that gradual refinement suggest about proposals to speed up inference on a 32-layer model by dropping or skipping middle blocks after training?
+2. Given a fixed budget of roughly `800,000` weights, an architect could build a deep, narrow stack (16 blocks of width 64) or a shallow, wide stack (1 block of width 256). For tasks requiring multi-step compositional reasoning versus broad pattern lookup, which geometry would you expect to win, and how would you design a fair experiment to test your hypothesis?
+3. Pre-norm residual highways allow gradients to flow cleanly across dozens of stacked blocks. Does smooth training guarantee that every extra block pays for its latency and cloud cost, or what validation criteria should guide an engineering team deciding how deep to make a deployed model?
+
 ## Assignment
 
 **Assignment 9: New numbers, same highway**

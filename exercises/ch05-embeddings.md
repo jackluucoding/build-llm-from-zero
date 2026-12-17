@@ -18,6 +18,12 @@ Learned vector spaces power modern enterprise search and Retrieval-Augmented Gen
 2. Why can a Transformer not tell `"dog bites man"` apart from `"man bites dog"` without positional embeddings?
 3. Does doubling batch size `B` from `2` to `64` change the number of parameters inside `token_emb`? Why or why not?
 
+## Discussion Questions
+
+1. In Figure 5.5, characters used in interchangeable contexts migrated into nearby regions of the learned embedding map without human labels. When word or subword embeddings train on decades of historical workplace or web text, how can social stereotypes become encoded directly into geometric proximity, and why does deleting one sensitive keyword fail to remove that geometry?
+2. Our architecture adds each 128-number token vector directly to a 128-number positional vector (`tok_emb + pos_emb`) instead of concatenating them into 256 numbers. Why might mixing identity and slot coordinates by addition create interference in 2 dimensions yet remain separable across 128 or 4,096 dimensions?
+3. Learned positional embeddings allocate a fixed lookup table of `block_size` rows (`0` through `127`). If a legal team asks a model trained on 4,000-token contracts to review a 25,000-token merger agreement, why can an engineer not simply append fresh uninitialized rows to `pos_emb` at deployment time?
+
 ## Assignment
 
 **Assignment 5: Bigger ID, bigger numbers?**
